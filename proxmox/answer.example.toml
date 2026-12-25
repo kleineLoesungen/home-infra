@@ -1,0 +1,32 @@
+# Template for the unattended Proxmox VE installation.
+# Copy to homelab-privat as answer.toml and replace every value there.
+# Reference: https://pve.proxmox.com/wiki/Automated_Installation
+
+[global]
+keyboard = "de"
+country = "de"
+timezone = "Europe/Berlin"
+fqdn = "pve.home.example.com"
+mailto = "admin@example.com"
+root-password-hashed = "REPLACE_ME" # output of: mkpasswd
+root-ssh-keys = ["REPLACE_ME"]      # content of the .pub file
+
+[network]
+source = "from-answer"
+cidr = "192.0.2.10/24"
+gateway = "192.0.2.1"
+dns = "192.0.2.12"
+# MAC address of the network port, lower case, without colons, leading * required.
+filter.ID_NET_NAME_MAC = "*00005e005301"
+
+[disk-setup]
+filesystem = "zfs"
+# All listed disks are ERASED without asking.
+# Two disks: zfs.raid = "raid1" and disk-list = ["nvme0n1", "nvme1n1"]
+zfs.raid = "raid0"
+zfs.arc-max = 8192 # MiB, keeps memory free for the VMs
+disk-list = ["nvme0n1"]
+
+[first-boot]
+source = "from-iso"
+ordering = "fully-up"
