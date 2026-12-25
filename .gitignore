@@ -1,0 +1,9 @@
+# Real values live in homelab-privat, never here.
+.env
+*.env
+!.env.example
+answer.toml
+*.iso
+*.tfstate*
+*.tfvars
+__pycache__/
